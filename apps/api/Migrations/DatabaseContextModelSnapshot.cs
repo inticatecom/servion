@@ -20,7 +20,7 @@ namespace API.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -38,15 +38,18 @@ namespace API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("LocationModelId")
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LocationModelId");
 
                     b.ToTable("Backends");
                 });
@@ -127,6 +130,33 @@ namespace API.Migrations
                         .IsUnique();
 
                     b.ToTable("Environments");
+                });
+
+            modelBuilder.Entity("API.Models.LocationModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("API.Models.ServerModel", b =>
@@ -376,6 +406,13 @@ namespace API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("API.Models.BackendModel", b =>
+                {
+                    b.HasOne("API.Models.LocationModel", null)
+                        .WithMany("Backends")
+                        .HasForeignKey("LocationModelId");
+                });
+
             modelBuilder.Entity("API.Models.ContainerModel", b =>
                 {
                     b.HasOne("API.Models.ServerModel", "Server")
@@ -466,6 +503,11 @@ namespace API.Migrations
             modelBuilder.Entity("API.Models.EnvironmentModel", b =>
                 {
                     b.Navigation("Servers");
+                });
+
+            modelBuilder.Entity("API.Models.LocationModel", b =>
+                {
+                    b.Navigation("Backends");
                 });
 
             modelBuilder.Entity("API.Models.UserModel", b =>
