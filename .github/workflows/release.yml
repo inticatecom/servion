@@ -1,4 +1,7 @@
-name: Release Preparation
+name: "Release Preparation"
+
+permissions:
+  contents: write
 
 on:
   push:
@@ -6,14 +9,41 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: read
-
 jobs:
-  update_release_draft:
-    runs-on: ubuntu-slim
+  release:
+    name: "Prepare Release"
+    runs-on: ubuntu-latest
+
     steps:
-      - uses: release-drafter/release-drafter@v7
+      # Checkout
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          config-name: release-drafter.yml
+          fetch-depth: 0
+
+      # Use Cliff to Generate Changelog
+      - name: Generate Changelog
+        id: cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          args: --unreleased --bump --strip all
+        env:
+          OUTPUT: CHANGELOG.md
+
+      # Use GitHub API to create new release draft.
+      - name: Prepare Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.cliff.outputs.version }}
+        run: |
+          if gh release view "$VERSION" --json isDraft --jq '.isDraft' 2>/dev/null | grep -qx true; then
+            gh release edit "$VERSION" \
+              --target "$GITHUB_SHA" \
+              --notes-file CHANGELOG.md
+          else
+            gh release create "$VERSION" \
+              --draft \
+              --target "$GITHUB_SHA" \
+              --title "$VERSION" \
+              --notes-file CHANGELOG.md
+          fi
