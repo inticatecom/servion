@@ -1,8 +1,7 @@
 // Resources
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { getUser } from "@/lib/user";
 import { m } from "@/paraglide/messages";
 import type { APIError } from "@servion/utility";
 
@@ -125,14 +124,6 @@ const Login = () => {
 };
 
 /** The route to serve the component. */
-export const Route = createFileRoute("/auth/login")({
-  beforeLoad: async () => {
-    const user = await getUser();
-    if (user) {
-      throw redirect({
-        to: "/",
-      });
-    }
-  },
+export const Route = createFileRoute("/_unauthenticated/auth/login")({
   component: Login,
 });

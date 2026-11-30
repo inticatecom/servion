@@ -32,11 +32,7 @@ const Register = () => {
   });
 
   /** The query members for registering users. */
-  const {
-    mutateAsync: register,
-    isPending: registering,
-    error,
-  } = usePostApiUsers<APIError>();
+  const { mutateAsync: register, isPending: registering, error } = usePostApiUsers<APIError>();
 
   /** Handles the registration process. */
   const handleRegistration = useCallback(
@@ -61,7 +57,8 @@ const Register = () => {
         form={form}
         onSubmit={(event) => {
           void form.handleSubmit(handleRegistration)(event);
-        }}>
+        }}
+      >
         <CardForm
           title={m["headings.register"]()}
           description={m["pages.register.description"]()}
@@ -73,7 +70,8 @@ const Register = () => {
             url: "/auth/login",
           }}
           error={error?.info?.detail}
-          pending={registering}>
+          pending={registering}
+        >
           <div className={"flex gap-2"}>
             <Controller
               name={"name"}
@@ -87,10 +85,7 @@ const Register = () => {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  hint={
-                    fieldState.error?.message ??
-                    m["pages.register.field_descriptions.name"]()
-                  }
+                  hint={fieldState.error?.message ?? m["pages.register.field_descriptions.name"]()}
                   isInvalid={fieldState.error !== undefined}
                 />
               )}
@@ -107,10 +102,7 @@ const Register = () => {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  hint={
-                    fieldState.error?.message ??
-                    m["pages.register.field_descriptions.email"]()
-                  }
+                  hint={fieldState.error?.message ?? m["pages.register.field_descriptions.email"]()}
                   isInvalid={fieldState.error !== undefined}
                 />
               )}
@@ -129,8 +121,7 @@ const Register = () => {
                 onBlur={field.onBlur}
                 ref={field.ref}
                 hint={
-                  fieldState.error?.message ??
-                  m["pages.register.field_descriptions.password"]()
+                  fieldState.error?.message ?? m["pages.register.field_descriptions.password"]()
                 }
                 isInvalid={fieldState.error !== undefined}
                 type={"password"}
@@ -144,6 +135,6 @@ const Register = () => {
 };
 
 /** The route to serve the component. */
-export const Route = createFileRoute("/auth/register")({
+export const Route = createFileRoute("/_unauthenticated/auth/register")({
   component: Register,
 });
