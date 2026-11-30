@@ -11,16 +11,10 @@ public static class RoleUtility
 
         foreach (var roleName in Enum.GetNames<UserRole>())
         {
-            if (await manager.RoleExistsAsync(roleName))
-            {
-                continue;
-            }
+            if (await manager.RoleExistsAsync(roleName)) continue;
 
             var result = await manager.CreateAsync(new IdentityRole<Guid>(roleName));
-            if (!result.Succeeded)
-            {
-                throw new InvalidOperationException($"Failed to create role '{roleName}' in database.");
-            }
+            if (!result.Succeeded) throw new InvalidOperationException($"Failed to create role '{roleName}' in database.");
         }
     }
 }

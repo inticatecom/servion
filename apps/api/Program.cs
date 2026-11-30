@@ -69,7 +69,7 @@ public static class Program
     /// </summary>
     /// <param name="builder">The web application builder.</param>
     /// <returns>The constructed web application.</returns>
-    private async static Task<WebApplication> CreateApplication(WebApplicationBuilder builder)
+    async private static Task<WebApplication> CreateApplication(WebApplicationBuilder builder)
     {
         var app = builder.Build();
 

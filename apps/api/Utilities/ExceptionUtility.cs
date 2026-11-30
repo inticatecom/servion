@@ -20,7 +20,6 @@ public sealed class GlobalExceptionHandler(
     )
     {
         if (exception is not BaseException)
-        {
             logger.LogError(
                 exception,
                 "Unhandled exception for {Method} {Path}. Trace ID: {TraceId}",
@@ -28,7 +27,6 @@ public sealed class GlobalExceptionHandler(
                 context.Request.Path,
                 Activity.Current?.Id ?? context.TraceIdentifier
             );
-        }
 
         var actualException = exception is BaseException baseException
             ? baseException
