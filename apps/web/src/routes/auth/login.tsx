@@ -1,5 +1,5 @@
 // Resources
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { getUser } from "@/lib/user";
@@ -26,6 +26,7 @@ type AuthenticationValues = z.infer<typeof AUTHENTICATE_USER>;
 /** The login page allowing users to access their account. */
 const Login = () => {
   // Hooks
+  const navigate = useNavigate();
   const form = useForm<AuthenticationValues>({
     defaultValues: {
       email: "",
@@ -47,8 +48,12 @@ const Login = () => {
       await authenticate({
         data,
       });
+
+      await navigate({
+        to: "/",
+      });
     },
-    [authenticate],
+    [authenticate, navigate],
   );
 
   return (
@@ -57,7 +62,8 @@ const Login = () => {
         form={form}
         onSubmit={(event) => {
           void form.handleSubmit(handleAuthentication)(event);
-        }}>
+        }}
+      >
         <CardForm
           title={m["headings.login"]()}
           description={m["pages.login.description"]()}
@@ -74,7 +80,8 @@ const Login = () => {
           notice={{
             text: m["pages.login.forgot_password"](),
             url: "/auth/reset-password",
-          }}>
+          }}
+        >
           <Controller
             name={"email"}
             control={form.control}
@@ -87,10 +94,7 @@ const Login = () => {
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 ref={field.ref}
-                hint={
-                  fieldState.error?.message ??
-                  m["pages.login.field_descriptions.email"]()
-                }
+                hint={fieldState.error?.message ?? m["pages.login.field_descriptions.email"]()}
                 isInvalid={fieldState.error !== undefined}
               />
             )}
@@ -109,10 +113,7 @@ const Login = () => {
                 onBlur={field.onBlur}
                 ref={field.ref}
                 type={"password"}
-                hint={
-                  fieldState.error?.message ??
-                  m["pages.login.field_descriptions.password"]()
-                }
+                hint={fieldState.error?.message ?? m["pages.login.field_descriptions.password"]()}
                 isInvalid={fieldState.error !== undefined}
               />
             )}
