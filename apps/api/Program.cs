@@ -26,7 +26,7 @@ public static class Program
     /// <summary>
     ///     The method that is called when the program starts.
     /// </summary>
-    public static void Main()
+    public async static Task Main()
     {
         // Load Environment Variables
         Env.Load("../../.env");
@@ -36,10 +36,10 @@ public static class Program
 
         // Construct Application
         var builder = CreateBuilder();
-        var app = CreateApplication(builder);
+        var app = await CreateApplication(builder);
 
         // Start Application
-        app.Run();
+        await app.RunAsync();
     }
 
     /// <summary>
@@ -69,12 +69,18 @@ public static class Program
     /// </summary>
     /// <param name="builder">The web application builder.</param>
     /// <returns>The constructed web application.</returns>
-    private static WebApplication CreateApplication(WebApplicationBuilder builder)
+    private async static Task<WebApplication> CreateApplication(WebApplicationBuilder builder)
     {
         var app = builder.Build();
 
         // Register Controllers
         app.MapControllers();
+
+        // Seed Roles
+        using (var scope = app.Services.CreateScope())
+        {
+            await RoleUtility.SeedRolesAsync(scope.ServiceProvider);
+        }
 
         // Map OpenAPI in development mode.
         if (app.Environment.IsDevelopment())
@@ -158,6 +164,12 @@ public static class Program
                     new JsonStringEnumConverter()
                 );
             });
+
+        // Configure IFC
+        builder.Services.Configure<IdentityOptions>(options => { options.User.RequireUniqueEmail = true; });
+
+        // Make session cookies secure.
+        builder.Services.ConfigureApplicationCookie(options => { options.Cookie.SecurePolicy = CookieSecurePolicy.Always; });
 
         builder.Services
             .AddIdentityApiEndpoints<UserModel>()

@@ -65,7 +65,7 @@ public sealed class UserService(
         var user = await userManager.FindByEmailAsync(email);
         if (user is null) return false;
 
-        signInManager.AuthenticationScheme = IdentityConstants.BearerScheme;
+        signInManager.AuthenticationScheme = IdentityConstants.ApplicationScheme;
         var result = await signInManager.PasswordSignInAsync(user, password, true, true);
 
         return result.Succeeded;
