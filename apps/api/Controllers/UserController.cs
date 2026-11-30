@@ -38,6 +38,16 @@ public sealed class UserController(UserService users, UserManager<UserModel> use
     }
 
     /// <summary>
+    ///     Logs the current session out by invalidating it.
+    /// </summary>
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout([FromServices] SignInManager<UserModel> authentication)
+    {
+        await authentication.SignOutAsync();
+        return NoContent();
+    }
+
+    /// <summary>
     ///     If properly authenticated, provide the user's information.
     /// </summary>
     [HttpGet]
