@@ -7,7 +7,12 @@ const Home = () => {
   // Hooks
   const { user } = AuthRoute.useRouteContext();
 
-  return <p>{`Email: ${user.email}`}</p>;
+  return (
+    <div className={"prose p-5"}>
+      <h1>{`Welcome, ${user.userName}`}</h1>
+      <p>{user.email}</p>
+    </div>
+  );
 };
 
 /** The home page route. */
