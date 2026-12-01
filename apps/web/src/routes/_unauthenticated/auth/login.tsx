@@ -75,7 +75,11 @@ const Login = () => {
             text: m["headings.login"](),
           }}
           pending={authenticating}
-          error={error?.info?.detail}
+          error={
+            error?.status === 401
+              ? "Invalid email address or password. Try again."
+              : error?.info?.detail
+          }
           notice={{
             text: m["pages.login.forgot_password"](),
             url: "/auth/reset-password",
