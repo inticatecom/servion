@@ -14,7 +14,7 @@ const AuthenticatedLayout = ({ children }: Children) => {
   return (
     <div>
       <Header user={user} />
-      <main className={"p-3"}>{children}</main>
+      <main className={"p-7"}>{children}</main>
     </div>
   );
 };
