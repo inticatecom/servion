@@ -28,7 +28,10 @@ import type {
   EnvironmentDtoDelete
 } from '../models';
 
+import { httpClient } from '../../../lib/utils.ts';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 
@@ -62,33 +65,19 @@ export const getGetApiEnvironmentsUrl = () => {
 
 
 
-  return `/api/environments`
+  return `http://localhost:8080/api/environments`
 }
 
-export const getApiEnvironments = async ( options?: RequestInit): Promise<getApiEnvironmentsResponseSuccess> => {
+export const getApiEnvironments = async ( options?: Parameters<typeof httpClient>[1]): Promise<getApiEnvironmentsResponseSuccess> => {
 
-  const res = await fetch(getGetApiEnvironmentsUrl(),
+  return httpClient<getApiEnvironmentsResponseSuccess>(getGetApiEnvironmentsUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: getApiEnvironmentsResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as getApiEnvironmentsResponseSuccess
-}
+);}
 
 
 
@@ -96,21 +85,21 @@ export const getApiEnvironments = async ( options?: RequestInit): Promise<getApi
 
 export const getGetApiEnvironmentsQueryKey = () => {
     return [
-    `/api/environments`
+    `http://localhost:8080/api/environments`
     ] as const;
     }
 
 
-export const getGetApiEnvironmentsQueryOptions = <TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiEnvironmentsQueryOptions = <TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiEnvironmentsQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiEnvironments>>> = ({ signal }) => getApiEnvironments({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiEnvironments>>> = ({ signal }) => getApiEnvironments({ signal, ...requestOptions });
 
 
 
@@ -120,36 +109,36 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 }
 
 export type GetApiEnvironmentsQueryResult = NonNullable<Awaited<ReturnType<typeof getApiEnvironments>>>
-export type GetApiEnvironmentsQueryError = globalThis.Error & { info?: unknown; status?: number }
+export type GetApiEnvironmentsQueryError = unknown
 
 
-export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
+export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiEnvironments>>,
           TError,
           Awaited<ReturnType<typeof getApiEnvironments>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
+export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiEnvironments>>,
           TError,
           Awaited<ReturnType<typeof getApiEnvironments>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -160,8 +149,8 @@ export function useGetApiEnvironments<TData = Awaited<ReturnType<typeof getApiEn
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export const prefetchGetApiEnvironmentsQuery = async <TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
- queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, fetch?: RequestInit}
+export const prefetchGetApiEnvironmentsQuery = async <TData = Awaited<ReturnType<typeof getApiEnvironments>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiEnvironments>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
 
   ): Promise<QueryClient> => {
 
@@ -191,10 +180,10 @@ export const getPostApiEnvironmentsUrl = () => {
 
 
 
-  return `/api/environments`
+  return `http://localhost:8080/api/environments`
 }
 
-export const postApiEnvironments = async (environmentDtoCreate: EnvironmentDtoCreate, options?: RequestInit): Promise<postApiEnvironmentsResponseSuccess> => {
+export const postApiEnvironments = async (environmentDtoCreate: EnvironmentDtoCreate, options?: Parameters<typeof httpClient>[1]): Promise<postApiEnvironmentsResponseSuccess> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -210,28 +199,14 @@ export const postApiEnvironments = async (environmentDtoCreate: EnvironmentDtoCr
     }
     return headers;
   };
-const res = await fetch(getPostApiEnvironmentsUrl(),
+return httpClient<postApiEnvironmentsResponseSuccess>(getPostApiEnvironmentsUrl(),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(environmentDtoCreate)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: postApiEnvironmentsResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as postApiEnvironmentsResponseSuccess
-}
+);}
 
 
 
@@ -239,16 +214,16 @@ const res = await fetch(getPostApiEnvironmentsUrl(),
 
 export const getPostApiEnvironmentsMutationKey = () => ['postApiEnvironments'] as const;
 
-export const getPostApiEnvironmentsMutationOptions = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiEnvironments>>, TError,PostApiEnvironmentsMutationVariables, TContext>, fetch?: RequestInit}
+export const getPostApiEnvironmentsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiEnvironments>>, TError,PostApiEnvironmentsMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postApiEnvironments>>, TError,PostApiEnvironmentsMutationVariables, TContext> => {
 
 const mutationKey = getPostApiEnvironmentsMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -256,7 +231,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiEnvironments>>, PostApiEnvironmentsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postApiEnvironments(data,fetchOptions)
+          return  postApiEnvironments(data,requestOptions)
         }
 
 
@@ -268,11 +243,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PostApiEnvironmentsMutationResult = NonNullable<Awaited<ReturnType<typeof postApiEnvironments>>>
     export type PostApiEnvironmentsMutationBody = EnvironmentDtoCreate
-    export type PostApiEnvironmentsMutationError = globalThis.Error & { info?: unknown; status?: number }
+    export type PostApiEnvironmentsMutationError = unknown
     export type PostApiEnvironmentsMutationVariables = {data: EnvironmentDtoCreate}
 
-    export const usePostApiEnvironments = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiEnvironments>>, TError,PostApiEnvironmentsMutationVariables, TContext>, fetch?: RequestInit}
+    export const usePostApiEnvironments = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiEnvironments>>, TError,PostApiEnvironmentsMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postApiEnvironments>>,
         TError,
@@ -296,10 +271,10 @@ export const getDeleteApiEnvironmentsUrl = () => {
 
 
 
-  return `/api/environments`
+  return `http://localhost:8080/api/environments`
 }
 
-export const deleteApiEnvironments = async (environmentDtoDelete: EnvironmentDtoDelete, options?: RequestInit): Promise<deleteApiEnvironmentsResponseSuccess> => {
+export const deleteApiEnvironments = async (environmentDtoDelete: EnvironmentDtoDelete, options?: Parameters<typeof httpClient>[1]): Promise<deleteApiEnvironmentsResponseSuccess> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -315,28 +290,14 @@ export const deleteApiEnvironments = async (environmentDtoDelete: EnvironmentDto
     }
     return headers;
   };
-const res = await fetch(getDeleteApiEnvironmentsUrl(),
+return httpClient<deleteApiEnvironmentsResponseSuccess>(getDeleteApiEnvironmentsUrl(),
   {
     ...options,
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(environmentDtoDelete)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: deleteApiEnvironmentsResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as deleteApiEnvironmentsResponseSuccess
-}
+);}
 
 
 
@@ -344,16 +305,16 @@ const res = await fetch(getDeleteApiEnvironmentsUrl(),
 
 export const getDeleteApiEnvironmentsMutationKey = () => ['deleteApiEnvironments'] as const;
 
-export const getDeleteApiEnvironmentsMutationOptions = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiEnvironments>>, TError,DeleteApiEnvironmentsMutationVariables, TContext>, fetch?: RequestInit}
+export const getDeleteApiEnvironmentsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiEnvironments>>, TError,DeleteApiEnvironmentsMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteApiEnvironments>>, TError,DeleteApiEnvironmentsMutationVariables, TContext> => {
 
 const mutationKey = getDeleteApiEnvironmentsMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -361,7 +322,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiEnvironments>>, DeleteApiEnvironmentsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  deleteApiEnvironments(data,fetchOptions)
+          return  deleteApiEnvironments(data,requestOptions)
         }
 
 
@@ -373,11 +334,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type DeleteApiEnvironmentsMutationResult = NonNullable<Awaited<ReturnType<typeof deleteApiEnvironments>>>
     export type DeleteApiEnvironmentsMutationBody = EnvironmentDtoDelete
-    export type DeleteApiEnvironmentsMutationError = globalThis.Error & { info?: unknown; status?: number }
+    export type DeleteApiEnvironmentsMutationError = unknown
     export type DeleteApiEnvironmentsMutationVariables = {data: EnvironmentDtoDelete}
 
-    export const useDeleteApiEnvironments = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiEnvironments>>, TError,DeleteApiEnvironmentsMutationVariables, TContext>, fetch?: RequestInit}
+    export const useDeleteApiEnvironments = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiEnvironments>>, TError,DeleteApiEnvironmentsMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteApiEnvironments>>,
         TError,

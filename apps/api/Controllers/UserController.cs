@@ -13,7 +13,7 @@ namespace API.Controllers;
 [ApiController]
 [Route("api/users")]
 [Authorize]
-public sealed class UserController(UserService users, UserManager<UserModel> userManager) : ControllerBase
+public sealed class UserController(UserService users, ServerService servers, UserManager<UserModel> userManager) : ControllerBase
 {
     /// <summary>
     ///     Registers a new user into the system.
@@ -68,5 +68,17 @@ public sealed class UserController(UserService users, UserManager<UserModel> use
             user.Email,
             roles
         });
+    }
+
+    [HttpGet("servers")]
+    public async Task<ActionResult<List<ServerModel>>> GetServers()
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        return Ok(await servers.GetServersOwnedByAsync(user));
     }
 }

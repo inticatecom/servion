@@ -24,11 +24,15 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ServerModel,
   UserDtoAuthenticate,
   UserDtoCreate
 } from '../models';
 
+import { httpClient } from '../../../lib/utils.ts';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 
@@ -62,10 +66,10 @@ export const getPostApiUsersUrl = () => {
 
 
 
-  return `/api/users`
+  return `http://localhost:8080/api/users`
 }
 
-export const postApiUsers = async (userDtoCreate: UserDtoCreate, options?: RequestInit): Promise<postApiUsersResponseSuccess> => {
+export const postApiUsers = async (userDtoCreate: UserDtoCreate, options?: Parameters<typeof httpClient>[1]): Promise<postApiUsersResponseSuccess> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -81,28 +85,14 @@ export const postApiUsers = async (userDtoCreate: UserDtoCreate, options?: Reque
     }
     return headers;
   };
-const res = await fetch(getPostApiUsersUrl(),
+return httpClient<postApiUsersResponseSuccess>(getPostApiUsersUrl(),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(userDtoCreate)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: postApiUsersResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as postApiUsersResponseSuccess
-}
+);}
 
 
 
@@ -110,16 +100,16 @@ const res = await fetch(getPostApiUsersUrl(),
 
 export const getPostApiUsersMutationKey = () => ['postApiUsers'] as const;
 
-export const getPostApiUsersMutationOptions = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsers>>, TError,PostApiUsersMutationVariables, TContext>, fetch?: RequestInit}
+export const getPostApiUsersMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsers>>, TError,PostApiUsersMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postApiUsers>>, TError,PostApiUsersMutationVariables, TContext> => {
 
 const mutationKey = getPostApiUsersMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -127,7 +117,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiUsers>>, PostApiUsersMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  postApiUsers(data,fetchOptions)
+          return  postApiUsers(data,requestOptions)
         }
 
 
@@ -139,11 +129,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PostApiUsersMutationResult = NonNullable<Awaited<ReturnType<typeof postApiUsers>>>
     export type PostApiUsersMutationBody = UserDtoCreate
-    export type PostApiUsersMutationError = globalThis.Error & { info?: unknown; status?: number }
+    export type PostApiUsersMutationError = unknown
     export type PostApiUsersMutationVariables = {data: UserDtoCreate}
 
-    export const usePostApiUsers = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsers>>, TError,PostApiUsersMutationVariables, TContext>, fetch?: RequestInit}
+    export const usePostApiUsers = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsers>>, TError,PostApiUsersMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postApiUsers>>,
         TError,
@@ -167,10 +157,10 @@ export const getPutApiUsersUrl = () => {
 
 
 
-  return `/api/users`
+  return `http://localhost:8080/api/users`
 }
 
-export const putApiUsers = async (userDtoAuthenticate: UserDtoAuthenticate, options?: RequestInit): Promise<putApiUsersResponseSuccess> => {
+export const putApiUsers = async (userDtoAuthenticate: UserDtoAuthenticate, options?: Parameters<typeof httpClient>[1]): Promise<putApiUsersResponseSuccess> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -186,28 +176,14 @@ export const putApiUsers = async (userDtoAuthenticate: UserDtoAuthenticate, opti
     }
     return headers;
   };
-const res = await fetch(getPutApiUsersUrl(),
+return httpClient<putApiUsersResponseSuccess>(getPutApiUsersUrl(),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(userDtoAuthenticate)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: putApiUsersResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as putApiUsersResponseSuccess
-}
+);}
 
 
 
@@ -215,16 +191,16 @@ const res = await fetch(getPutApiUsersUrl(),
 
 export const getPutApiUsersMutationKey = () => ['putApiUsers'] as const;
 
-export const getPutApiUsersMutationOptions = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiUsers>>, TError,PutApiUsersMutationVariables, TContext>, fetch?: RequestInit}
+export const getPutApiUsersMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiUsers>>, TError,PutApiUsersMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putApiUsers>>, TError,PutApiUsersMutationVariables, TContext> => {
 
 const mutationKey = getPutApiUsersMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -232,7 +208,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiUsers>>, PutApiUsersMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  putApiUsers(data,fetchOptions)
+          return  putApiUsers(data,requestOptions)
         }
 
 
@@ -244,11 +220,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PutApiUsersMutationResult = NonNullable<Awaited<ReturnType<typeof putApiUsers>>>
     export type PutApiUsersMutationBody = UserDtoAuthenticate
-    export type PutApiUsersMutationError = globalThis.Error & { info?: unknown; status?: number }
+    export type PutApiUsersMutationError = unknown
     export type PutApiUsersMutationVariables = {data: UserDtoAuthenticate}
 
-    export const usePutApiUsers = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiUsers>>, TError,PutApiUsersMutationVariables, TContext>, fetch?: RequestInit}
+    export const usePutApiUsers = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiUsers>>, TError,PutApiUsersMutationVariables, TContext>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putApiUsers>>,
         TError,
@@ -272,33 +248,19 @@ export const getGetApiUsersUrl = () => {
 
 
 
-  return `/api/users`
+  return `http://localhost:8080/api/users`
 }
 
-export const getApiUsers = async ( options?: RequestInit): Promise<getApiUsersResponseSuccess> => {
+export const getApiUsers = async ( options?: Parameters<typeof httpClient>[1]): Promise<getApiUsersResponseSuccess> => {
 
-  const res = await fetch(getGetApiUsersUrl(),
+  return httpClient<getApiUsersResponseSuccess>(getGetApiUsersUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: getApiUsersResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as getApiUsersResponseSuccess
-}
+);}
 
 
 
@@ -306,21 +268,21 @@ export const getApiUsers = async ( options?: RequestInit): Promise<getApiUsersRe
 
 export const getGetApiUsersQueryKey = () => {
     return [
-    `/api/users`
+    `http://localhost:8080/api/users`
     ] as const;
     }
 
 
-export const getGetApiUsersQueryOptions = <TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, fetch?: RequestInit}
+export const getGetApiUsersQueryOptions = <TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetApiUsersQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiUsers>>> = ({ signal }) => getApiUsers({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiUsers>>> = ({ signal }) => getApiUsers({ signal, ...requestOptions });
 
 
 
@@ -330,36 +292,36 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 }
 
 export type GetApiUsersQueryResult = NonNullable<Awaited<ReturnType<typeof getApiUsers>>>
-export type GetApiUsersQueryError = globalThis.Error & { info?: unknown; status?: number }
+export type GetApiUsersQueryError = unknown
 
 
-export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
+export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiUsers>>,
           TError,
           Awaited<ReturnType<typeof getApiUsers>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
+export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiUsers>>,
           TError,
           Awaited<ReturnType<typeof getApiUsers>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, fetch?: RequestInit}
+export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -370,8 +332,8 @@ export function useGetApiUsers<TData = Awaited<ReturnType<typeof getApiUsers>>, 
   return withQueryKey(query, queryOptions.queryKey);
 }
 
-export const prefetchGetApiUsersQuery = async <TData = Awaited<ReturnType<typeof getApiUsers>>, TError = globalThis.Error & { info?: unknown; status?: number }>(
- queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, fetch?: RequestInit}
+export const prefetchGetApiUsersQuery = async <TData = Awaited<ReturnType<typeof getApiUsers>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
 
   ): Promise<QueryClient> => {
 
@@ -401,33 +363,19 @@ export const getPostApiUsersLogoutUrl = () => {
 
 
 
-  return `/api/users/logout`
+  return `http://localhost:8080/api/users/logout`
 }
 
-export const postApiUsersLogout = async ( options?: RequestInit): Promise<postApiUsersLogoutResponseSuccess> => {
+export const postApiUsersLogout = async ( options?: Parameters<typeof httpClient>[1]): Promise<postApiUsersLogoutResponseSuccess> => {
 
-  const res = await fetch(getPostApiUsersLogoutUrl(),
+  return httpClient<postApiUsersLogoutResponseSuccess>(getPostApiUsersLogoutUrl(),
   {
     ...options,
     method: 'POST'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  if (!res.ok) {
-
-    const err: globalThis.Error & {info?: any, status?: number} = new globalThis.Error();
-    const data  = body ? JSON.parse(body) : {}
-    err.info = data;
-    err.status = res.status;
-    throw err;
-  }
-  const data: postApiUsersLogoutResponseSuccess['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as postApiUsersLogoutResponseSuccess
-}
+);}
 
 
 
@@ -435,16 +383,16 @@ export const postApiUsersLogout = async ( options?: RequestInit): Promise<postAp
 
 export const getPostApiUsersLogoutMutationKey = () => ['postApiUsersLogout'] as const;
 
-export const getPostApiUsersLogoutMutationOptions = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsersLogout>>, TError,void, TContext>, fetch?: RequestInit}
+export const getPostApiUsersLogoutMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsersLogout>>, TError,void, TContext>, request?: SecondParameter<typeof httpClient>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postApiUsersLogout>>, TError,void, TContext> => {
 
 const mutationKey = getPostApiUsersLogoutMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -452,7 +400,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof postApiUsersLogout>>, void> = () => {
 
 
-          return  postApiUsersLogout(fetchOptions)
+          return  postApiUsersLogout(requestOptions)
         }
 
 
@@ -464,11 +412,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export type PostApiUsersLogoutMutationResult = NonNullable<Awaited<ReturnType<typeof postApiUsersLogout>>>
 
-    export type PostApiUsersLogoutMutationError = globalThis.Error & { info?: unknown; status?: number }
+    export type PostApiUsersLogoutMutationError = unknown
 
 
-    export const usePostApiUsersLogout = <TError = globalThis.Error & { info?: unknown; status?: number },
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsersLogout>>, TError,void, TContext>, fetch?: RequestInit}
+    export const usePostApiUsersLogout = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postApiUsersLogout>>, TError,void, TContext>, request?: SecondParameter<typeof httpClient>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postApiUsersLogout>>,
         TError,
@@ -477,3 +425,128 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       > => {
       return useMutation(getPostApiUsersLogoutMutationOptions(options), queryClient);
     }
+    export type getApiUsersServersResponse200TextPlain = {
+  data: ServerModel[]
+  status: 200
+}
+
+export type getApiUsersServersResponse200ApplicationJson = {
+  data: ServerModel[]
+  status: 200
+}
+
+export type getApiUsersServersResponse200TextJson = {
+  data: ServerModel[]
+  status: 200
+}
+
+export type getApiUsersServersResponseSuccess = (getApiUsersServersResponse200TextPlain | getApiUsersServersResponse200ApplicationJson | getApiUsersServersResponse200TextJson) & {
+  headers: Headers;
+};
+;
+
+export const getGetApiUsersServersUrl = () => {
+
+
+
+
+  return `http://localhost:8080/api/users/servers`
+}
+
+export const getApiUsersServers = async ( options?: Parameters<typeof httpClient>[1]): Promise<getApiUsersServersResponseSuccess> => {
+
+  return httpClient<getApiUsersServersResponseSuccess>(getGetApiUsersServersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetApiUsersServersQueryKey = () => {
+    return [
+    `http://localhost:8080/api/users/servers`
+    ] as const;
+    }
+
+
+export const getGetApiUsersServersQueryOptions = <TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiUsersServersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiUsersServers>>> = ({ signal }) => getApiUsersServers({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn,   staleTime: 10000,  ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiUsersServersQueryResult = NonNullable<Awaited<ReturnType<typeof getApiUsersServers>>>
+export type GetApiUsersServersQueryError = unknown
+
+
+export function useGetApiUsersServers<TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiUsersServers>>,
+          TError,
+          Awaited<ReturnType<typeof getApiUsersServers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof httpClient>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiUsersServers<TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiUsersServers>>,
+          TError,
+          Awaited<ReturnType<typeof getApiUsersServers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof httpClient>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiUsersServers<TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useGetApiUsersServers<TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiUsersServersQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const prefetchGetApiUsersServersQuery = async <TData = Awaited<ReturnType<typeof getApiUsersServers>>, TError = unknown>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiUsersServers>>, TError, TData>>, request?: SecondParameter<typeof httpClient>}
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetApiUsersServersQueryOptions(options)
+
+  await queryClient.query(queryOptions).catch(() => {});
+
+  return queryClient;
+}
+
+
+
+
+

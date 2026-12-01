@@ -57,6 +57,11 @@ public sealed class ServerService(DockerClient docker, DatabaseContext database,
         return await database.Servers.FindAsync(id);
     }
 
+    public async Task<List<ServerModel>> GetServersOwnedByAsync(UserModel owner)
+    {
+        return await database.Servers.Where(server => server.OwnerId == owner.Id).ToListAsync();
+    }
+
     /// <summary>
     ///     Creates a new server with the provided information.
     /// </summary>

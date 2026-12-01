@@ -2,12 +2,14 @@
 import { defineConfig } from "orval";
 import { environment } from "@servion/config";
 
+/** The Orval configuration for generating backend API query types. */
 const configuration = defineConfig({
   api: {
     input: {
       target: `http://localhost:${environment.SERVER_PORT}/openapi/v1.json`,
     },
     output: {
+      baseUrl: `http://localhost:${environment.SERVER_PORT}`,
       clean: true,
       client: "react-query",
       httpClient: "fetch",
@@ -15,6 +17,10 @@ const configuration = defineConfig({
       override: {
         fetch: {
           forceSuccessResponse: true,
+        },
+        mutator: {
+          name: "httpClient",
+          path: "./src/lib/utils.ts",
         },
         query: {
           options: {
