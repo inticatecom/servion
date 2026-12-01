@@ -54,13 +54,19 @@ public sealed class UserController(UserService users, UserManager<UserModel> use
     public async Task<IActionResult> Me()
     {
         var user = await userManager.GetUserAsync(User);
-        return user is not null
-            ? Ok(new
-            {
-                user.Id,
-                user.UserName,
-                user.Email
-            })
-            : Unauthorized();
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+
+        return Ok(new
+        {
+            user.Id,
+            username = user.UserName,
+            user.Email,
+            roles
+        });
     }
 }

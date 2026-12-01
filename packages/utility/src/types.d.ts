@@ -21,16 +21,21 @@ export interface Package {
   version: string;
 }
 
-/** A possibly undefined value. */
+/** A possibly 'undefined' value. */
 export type Possible<TType> = TType | undefined;
 
+/** .NET problem details response. */
 export interface ProblemDetails {
   title: string;
   status: number;
   detail: string;
 }
 
+/** An API error response. */
 export interface APIError {
   info?: ProblemDetails;
   status?: number;
 }
+
+/** The levels a user's role can hold. */
+export type UserRole = "Client" | "Admin" | "SuperAdmin";

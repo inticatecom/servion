@@ -3,9 +3,21 @@ import { getUser } from "@/lib/user";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import type { Children } from "@servion/utility";
 
-// TODO: Attach header here since it's only available to authenticated user's.
+// Components
+import Header from "@/components/ui/layout/header";
+
 /** The actual layout to render authenticated pages under. */
-const AuthenticatedLayout = ({ children }: Children) => <div>{children}</div>;
+const AuthenticatedLayout = ({ children }: Children) => {
+  // oxlint-disable-next-line no-use-before-define
+  const { user } = Route.useRouteContext();
+
+  return (
+    <div>
+      <Header user={user} />
+      <main className={"p-3"}>{children}</main>
+    </div>
+  );
+};
 
 /** A layout for protecting pages to authenticated user's. */
 export const Route = createFileRoute("/_authenticated")({

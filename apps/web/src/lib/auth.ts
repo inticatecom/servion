@@ -1,12 +1,13 @@
 // Resources
-import type { Possible } from "@servion/utility";
+import type { Possible, UserRole } from "@servion/utility";
 import { clientEnvironment } from "@servion/config";
 
 /** The structure of an authenticated user. */
 export interface User {
   id: string;
-  userName: string;
+  username: string;
   email: string;
+  roles: UserRole[];
 }
 
 /**
