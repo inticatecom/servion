@@ -1,6 +1,6 @@
 // Resources
 import { createServerFn } from "@tanstack/react-start";
-import authenticatedMiddleware from "@/middlewares/authenticated-middleware.ts";
+import authenticatedMiddleware from "@/middlewares/authenticated-middleware";
 
 /** Resolve the authenticated user on the server before a protected route loads. */
 export const getUser = createServerFn({ method: "GET" })

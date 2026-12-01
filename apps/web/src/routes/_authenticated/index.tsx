@@ -7,8 +7,6 @@ const Home = () => {
   // Hooks
   const { user } = AuthRoute.useRouteContext();
 
-  console.log(user);
-
   return (
     <div className={"prose"}>
       <h1>{`Welcome, ${user.username}`}</h1>

@@ -4,6 +4,7 @@ import { isUser, type User } from "@/lib/auth";
 import { environment } from "@servion/config";
 import type { Possible } from "@servion/utility";
 
+/** The context attached to each request for authentication information. */
 export interface AuthenticationContext {
   user: Possible<User>;
 }

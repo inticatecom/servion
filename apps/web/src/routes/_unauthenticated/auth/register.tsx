@@ -8,7 +8,7 @@ import type { APIError } from "@servion/utility";
 
 // Hooks
 import { useForm, Controller } from "react-hook-form";
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 import { usePostApiUsers } from "@/generated/api";
 
 // Components
@@ -46,10 +46,6 @@ const Register = () => {
     },
     [register],
   );
-
-  useEffect(() => {
-    console.log(error);
-  }, [error]);
 
   return (
     <div className={"w-full h-screen flex justify-center items-center"}>
