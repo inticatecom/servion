@@ -9,6 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import { devtools } from "@tanstack/devtools-vite";
 
 /** The Vite configuration. */
 const configuration = defineConfig({
@@ -32,6 +33,7 @@ const configuration = defineConfig({
       project: "./project.inlang",
       strategy: ["cookie", "preferredLanguage", "baseLocale"],
     }),
+    devtools(),
   ],
   resolve: {
     tsconfigPaths: true,
