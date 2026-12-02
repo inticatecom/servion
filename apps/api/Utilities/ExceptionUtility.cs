@@ -8,7 +8,7 @@ namespace API.Utilities;
 /// <summary>
 ///     The exception handler to automatically catch all thrown exceptions for HTTP requests.
 /// </summary>
-public sealed class GlobalExceptionHandler(
+internal sealed class GlobalExceptionHandler(
     IProblemDetailsService problemDetails,
     ILogger<GlobalExceptionHandler> logger
 ) : IExceptionHandler

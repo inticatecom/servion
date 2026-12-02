@@ -8,7 +8,7 @@ namespace API.Services;
 ///     The service for getting the status of internal services.
 /// </summary>
 [UsedImplicitly]
-public sealed class HealthService(DatabaseContext database)
+internal sealed class HealthService(DatabaseContext database)
 {
     /// <summary>
     ///     The list of service entries and their statuses.
@@ -22,17 +22,6 @@ public sealed class HealthService(DatabaseContext database)
     /// <returns>The status of the database.</returns>
     public async Task<bool> CheckDatabaseHealthAsync(CancellationToken cancellationToken = default)
     {
-        try
-        {
-            return await database.Database.CanConnectAsync(cancellationToken);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch
-        {
-            return false;
-        }
+        return await database.Database.CanConnectAsync(cancellationToken);
     }
 }

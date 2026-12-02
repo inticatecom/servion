@@ -9,7 +9,7 @@ namespace API.Jobs;
 /// <summary>
 ///     A job to be run concurrently to clean up outdated assets.
 /// </summary>
-public sealed class CleanupJob(DatabaseContext database, DockerClient docker) : IJob
+internal sealed class CleanupJob(DatabaseContext database, DockerClient docker) : IJob
 {
     public async ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken)
     {

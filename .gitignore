@@ -38,3 +38,4 @@ site
 
 # .net
 *.DotSettings.user
+..editorconfig.swp

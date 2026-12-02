@@ -8,7 +8,7 @@ namespace API.Models;
 ///     The structure of how a server is stored in our persistent database.
 /// </summary>
 [Index(nameof(Name), IsUnique = true)]
-public class ServerModel : IdentityModel
+public sealed class ServerModel : IdentityModel
 {
     /// <summary>
     ///     The owner of the server.

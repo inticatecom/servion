@@ -3,7 +3,7 @@
 /// <summary>
 ///     An interface representing the structure of an extension.
 /// </summary>
-public interface IExtension
+internal interface IExtension
 {
     /// <summary>
     ///     Logic that runs upon starting the extension.

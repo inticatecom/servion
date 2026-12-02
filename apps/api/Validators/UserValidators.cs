@@ -8,7 +8,7 @@ namespace API.Validators;
 /// <summary>
 ///     The validator for creating users.
 /// </summary>
-public sealed class UserCreateValidator : AbstractValidator<UserDto.Create>
+internal sealed class UserCreateValidator : AbstractValidator<UserDto.Create>
 {
     public UserCreateValidator(DatabaseContext database)
     {

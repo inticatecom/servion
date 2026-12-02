@@ -5,7 +5,7 @@ namespace API.Exceptions;
 /// </summary>
 /// <param name="code">The code for the exception.</param>
 /// <param name="message">The public message for the exception.</param>
-public class BaseException(int code, string message) : Exception(message)
+internal class BaseException(int code, string message) : Exception(message)
 {
     /// <summary>
     ///     The exception code.

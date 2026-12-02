@@ -3,13 +3,13 @@
 /// <summary>
 ///     An empty interface to be implemented into records that represent events for extensions.
 /// </summary>
-public interface IEvent;
+internal interface IEvent;
 
 /// <summary>
 ///     An event handler method based on the provided event.
 /// </summary>
 /// <typeparam name="TEvent">The event.</typeparam>
-public interface IEventHandler<in TEvent> where TEvent : IEvent
+internal interface IEventHandler<in TEvent> where TEvent : IEvent
 {
     /// <summary>
     ///     Handles an events callback.
@@ -22,7 +22,7 @@ public interface IEventHandler<in TEvent> where TEvent : IEvent
 /// <summary>
 ///     An event publisher. Used for internal code triggering extension events.
 /// </summary>
-public interface IEventPublisher
+internal interface IEventPublisher
 {
     /// <summary>
     ///     Publishes an event to all loaded extensions.

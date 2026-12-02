@@ -12,11 +12,11 @@ public static class EnvironmentDto
     ///     The data required to create a new environment.
     /// </summary>
     /// <param name="Data">The data for the new environment.</param>
-    public record Create([Required] EnvironmentModel Data);
+    public sealed record Create([Required] EnvironmentModel Data);
 
     /// <summary>
     ///     The data required to delete an existing environment.
     /// </summary>
     /// <param name="Id">The ID of the environment.</param>
-    public record Delete([Required] Guid Id);
+    public sealed record Delete([Required] Guid Id);
 }

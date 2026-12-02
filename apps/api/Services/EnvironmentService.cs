@@ -72,7 +72,7 @@ public sealed class EnvironmentService(DatabaseContext database)
     /// <param name="variables">The server's variables.</param>
     /// <param name="environmentId">The environment ID.</param>
     /// <returns>The result of the validation.</returns>
-    public async Task<EnvironmentParametersValidationResult> ValidateEnvironmentParametersAsync(Dictionary<string, ServerVariable> variables, Guid environmentId)
+    internal async Task<EnvironmentParametersValidationResult> ValidateEnvironmentParametersAsync(Dictionary<string, ServerVariable> variables, Guid environmentId)
     {
         var errors = new List<string>();
         var parameters = (await GetEnvironmentAsync(environmentId)).Parameters;
@@ -131,4 +131,4 @@ public sealed class EnvironmentService(DatabaseContext database)
 /// </summary>
 /// <param name="Success">Whether the operation succeeded or not.</param>
 /// <param name="Errors">A list of errors.</param>
-public record EnvironmentParametersValidationResult(bool Success, List<string> Errors);
+internal sealed record EnvironmentParametersValidationResult(bool Success, List<string> Errors);

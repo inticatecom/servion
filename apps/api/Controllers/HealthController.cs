@@ -8,7 +8,7 @@ namespace API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/health")]
-public class HealthController : ControllerBase
+public sealed class HealthController : ControllerBase
 {
     /// <summary>
     ///     Gets a list of all internal services and their statuses.

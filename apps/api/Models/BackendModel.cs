@@ -4,12 +4,12 @@ namespace API.Models;
 ///     A model for storing backend API paths. These are basically groups for servers that interlink with the root panel.
 ///     This allows for the panel to interlink with multiple servers instead of just the host.
 /// </summary>
-public class BackendModel : IdentityModel
+public sealed class BackendModel : IdentityModel
 {
     /// <summary>
     ///     The location for the backend.
     /// </summary>
-    public LocationModel Location = null!;
+    public LocationModel Location { get; set; } = null!;
 
     /// <summary>
     ///     The root endpoint of the backend.

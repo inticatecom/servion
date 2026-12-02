@@ -7,12 +7,12 @@ namespace API.Models;
 /// <summary>
 ///     The structure of how users are stored in our persistent database.
 /// </summary>
-public class UserModel : IdentityUser<Guid>
+public sealed class UserModel : IdentityUser<Guid>
 {
     /// <summary>
     ///     The servers the user owns.
     /// </summary>
-    public ICollection<ServerModel> Servers { get; set; } = [];
+    public ICollection<ServerModel> Servers { get; } = [];
 
     /// <summary>
     ///     An authorization code used to perform critical actions by the owner on the account.

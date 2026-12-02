@@ -7,7 +7,7 @@ namespace API.Services;
 /// <summary>
 ///     Services for managing locations in the system.
 /// </summary>
-public class LocationService(DatabaseContext database)
+internal sealed class LocationService(DatabaseContext database)
 {
     /// <summary>
     ///     Creates a new location that can be used with servers.
@@ -37,8 +37,8 @@ public class LocationService(DatabaseContext database)
     public async Task RemoveLocationAsync(Guid id)
     {
         var location = await database.Locations.Include(location => location.Backends).FirstAsync(location => location.Id == id) ??
-                       throw new Exception("Location does not exist.");
-        if (location.Backends.Count > 0) throw new Exception("Location is unable to be deleted since one or more backends are already using it.");
+                       throw new InvalidOperationException("Location does not exist.");
+        if (location.Backends.Count > 0) throw new InvalidOperationException("Location is unable to be deleted since one or more backends are already using it.");
 
         database.Locations.Remove(location);
         await database.SaveChangesAsync();

@@ -21,7 +21,7 @@ namespace API;
 /// <summary>
 ///     The main entrypoint of the program.
 /// </summary>
-public static class Program
+internal static class Program
 {
     /// <summary>
     ///     The method that is called when the program starts.
@@ -138,6 +138,7 @@ public static class Program
         // Register Validators
         builder.Services.AddScoped<IValidator<ServerDto.Create>, ServerCreateValidator>();
         builder.Services.AddScoped<IValidator<ServerDto.SetState>, ServerSetStateValidator>();
+        builder.Services.AddScoped<IValidator<UserDto.Create>, UserCreateValidator>();
 
         // Make Docker client accessible as a service.
         builder.Services.AddSingleton(_ =>

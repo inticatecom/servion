@@ -23,7 +23,7 @@ public enum ServerState
 /// <summary>
 ///     The parameters required for creating a new server.
 /// </summary>
-public record ServerCreateParameters
+public sealed record ServerCreateParameters
 {
     public required string Name { get; init; } = "";
     public required Guid OwnerId { get; init; }

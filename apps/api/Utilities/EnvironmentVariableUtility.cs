@@ -7,7 +7,7 @@ namespace API.Utilities;
 ///     default a string, but they will be parsed into their respective data-types if possible or a
 ///     validation error will be thrown.
 /// </summary>
-public enum EnvironmentVariableDataType
+internal enum EnvironmentVariableDataType
 {
     String,
     Bool,
@@ -17,7 +17,7 @@ public enum EnvironmentVariableDataType
 /// <summary>
 ///     An enumerator pointing towards a specific key in the environment.
 /// </summary>
-public enum EnvironmentVariable
+internal enum EnvironmentVariable
 {
     DockerPath,
     DatabaseUrl,
@@ -36,7 +36,7 @@ public enum EnvironmentVariable
 /// <summary>
 ///     Utility functions for reading environment variables loaded into the system.
 /// </summary>
-public static class EnvironmentVariableUtility
+internal static class EnvironmentVariableUtility
 {
     /// <summary>
     ///     The environment variables that are required by the system.

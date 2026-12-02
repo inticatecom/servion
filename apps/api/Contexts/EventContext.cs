@@ -5,7 +5,7 @@ namespace API.Contexts;
 /// <summary>
 ///     A context for publishing events to all loaded extensions.
 /// </summary>
-public sealed class EventContext(IServiceScopeFactory scopes) : IEventPublisher
+internal sealed class EventContext(IServiceScopeFactory scopes) : IEventPublisher
 {
     public async Task PublishAsync<TEvent>(TEvent @event, CancellationToken cancellationToken = default) where TEvent : IEvent
     {
@@ -20,4 +20,4 @@ public sealed class EventContext(IServiceScopeFactory scopes) : IEventPublisher
 ///     Triggers when a new environment is created & stored into the system.
 /// </summary>
 /// <param name="Id">The environment's ID.</param>
-public record EnvironmentCreateEvent(Guid Id) : IEvent;
+internal sealed record EnvironmentCreateEvent(Guid Id) : IEvent;

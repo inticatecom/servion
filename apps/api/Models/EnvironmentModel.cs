@@ -6,12 +6,12 @@ using Microsoft.EntityFrameworkCore;
 namespace API.Models;
 
 [Index(nameof(Name), IsUnique = true)]
-public class EnvironmentModel : IdentityModel
+public sealed class EnvironmentModel : IdentityModel
 {
     /// <summary>
     ///     The servers that use the environment.
     /// </summary>
-    public ICollection<ServerModel> Servers { get; set; } = [];
+    public ICollection<ServerModel> Servers { get; } = [];
 
     /// <summary>
     ///     The name of the environment.
@@ -46,7 +46,7 @@ public class EnvironmentModel : IdentityModel
     /// <summary>
     ///     The files to store persistently (maintain data across reboots) for the environment.
     /// </summary>
-    public required List<string> Files { get; init; }
+    public required IReadOnlyCollection<string> Files { get; init; }
 
     /// <summary>
     ///     The startup/install commands for servers that use the environment.
@@ -74,7 +74,7 @@ public class EnvironmentModel : IdentityModel
 /// <param name="Url">The URL to the source of the author.</param>
 public record EnvironmentAuthor(
     [StringLength(30, MinimumLength = 3)] string Name,
-    [StringLength(30, MinimumLength = 3)] string Url
+    [StringLength(30, MinimumLength = 3)] Uri Url
 );
 
 /// <summary>
@@ -110,7 +110,7 @@ public record EnvironmentParameter(
     bool? Required,
     string? Placeholder,
     string? DefaultValue,
-    List<EnvironmentParameterValue>? Values
+    IReadOnlyCollection<EnvironmentParameterValue>? Values
 );
 
 /// <summary>

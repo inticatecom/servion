@@ -6,7 +6,7 @@ namespace API.Services;
 /// <summary>
 ///     A service for interacting with backends loaded into the system.
 /// </summary>
-public class BackendService(DatabaseContext database)
+internal sealed class BackendService(DatabaseContext database)
 {
     /// <summary>
     ///     Retrieves a backend by its identifier.
@@ -27,7 +27,7 @@ public class BackendService(DatabaseContext database)
     public async Task CreateBackendAsync(Uri endpoint, CreateBackendOptions options)
     {
         // TODO: Validate endpoint accessibility here.
-        if (options.OneTimeCode != "TEST_CODE") throw new Exception("Invalid one-time code. Failed to link backend instance to the panel.");
+        if (options.OneTimeCode != "TEST_CODE") throw new InvalidOperationException("Invalid one-time code. Failed to link backend instance to the panel.");
 
         await database.Backends.AddAsync(new BackendModel
         {
@@ -40,7 +40,7 @@ public class BackendService(DatabaseContext database)
 /// <summary>
 ///     The options required to create & link a new backend instance.
 /// </summary>
-public record CreateBackendOptions
+internal sealed record CreateBackendOptions
 {
     /// <summary>
     ///     The one-time linking code for the backend instance.

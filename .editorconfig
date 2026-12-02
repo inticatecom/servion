@@ -1,0 +1,20 @@
+root = true
+
+[*.cs]
+dotnet_diagnostic.CA1032.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1727.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CA1720.severity = none
+dotnet_diagnostic.CA1034.severity = none
+
+[apps/api/Migrations/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
+
+[apps/api/Models/ServerModel.cs]
+dotnet_diagnostic.CA2227.severity = none

@@ -9,7 +9,7 @@ namespace API.Services;
 /// <summary>
 ///     A service for sending out emails to clients.
 /// </summary>
-public sealed class EmailService
+internal sealed class EmailService
 {
     /// <summary>
     ///     The from address to use.
@@ -25,7 +25,7 @@ public sealed class EmailService
     /// <param name="content">The content.</param>
     public async Task SendEmailAsync(string recipient, string subject, string content)
     {
-        var message = new MimeMessage();
+        using var message = new MimeMessage();
 
         message.From.Add(new MailboxAddress(
             EnvironmentVariableUtility.GetEnvironmentVariable<string>(EnvironmentVariable.SmtpFromName),

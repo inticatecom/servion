@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace API.Utilities;
 
-public static class RoleUtility
+internal static class RoleUtility
 {
     public async static Task SeedRolesAsync(IServiceProvider services)
     {

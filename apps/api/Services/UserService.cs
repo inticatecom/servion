@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using API.Contexts;
@@ -127,7 +128,7 @@ public sealed class UserService(
     public async Task<string> RegenerateAuthorizationCodeAsync(Guid userId)
     {
         var user = await database.Users.FindAsync(userId) ?? throw new UserException(404, "User not found.");
-        var code = RandomNumberGenerator.GetInt32(100000, 1000000).ToString("D6");
+        var code = RandomNumberGenerator.GetInt32(100000, 1000000).ToString("D6", CultureInfo.InvariantCulture);
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(code));
 
         user.AuthorizationCode = new UserAuthorizationCode(Convert.ToHexString(hash), DateTime.UtcNow);

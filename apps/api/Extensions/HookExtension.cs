@@ -3,11 +3,11 @@ using API.Interfaces;
 
 namespace API.Extensions;
 
-public sealed class HookExtension(ILogger<HookExtension> logger) : IExtension, IEventHandler<EnvironmentCreateEvent>
+internal sealed class HookExtension(ILogger<HookExtension> logger) : IExtension, IEventHandler<EnvironmentCreateEvent>
 {
     public Task HandleAsync(EnvironmentCreateEvent @event, CancellationToken cancellationToken)
     {
-        logger.LogInformation("Environment created: {id}", @event.Id);
+        logger.LogInformation("Environment created: {Id}", @event.Id);
         return Task.CompletedTask;
     }
 

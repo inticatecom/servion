@@ -5,7 +5,7 @@ namespace API.Models;
 /// <summary>
 ///     A location acts as a group. Primarily used for location grouping of nodes like Canada or America.
 /// </summary>
-public class LocationModel : IdentityModel
+public sealed class LocationModel : IdentityModel
 {
     /// <summary>
     ///     The name of the location.
@@ -22,5 +22,5 @@ public class LocationModel : IdentityModel
     /// <summary>
     ///     The backends that the location owns.
     /// </summary>
-    public ICollection<BackendModel> Backends { get; set; } = [];
+    public ICollection<BackendModel> Backends { get; } = [];
 }

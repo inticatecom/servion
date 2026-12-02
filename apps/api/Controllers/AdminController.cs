@@ -8,6 +8,6 @@ namespace API.Controllers;
 [ApiController]
 [Route("api/admin")]
 [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
-public class AdminController : ControllerBase
+public sealed class AdminController : ControllerBase
 {
 }

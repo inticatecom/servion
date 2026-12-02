@@ -7,7 +7,7 @@ namespace API.Models;
 ///     Individual entity so we can clean up unused containers.
 /// </summary>
 [Index(nameof(Id), IsUnique = true)]
-public class ContainerModel
+public sealed class ContainerModel
 {
     /// <summary>
     ///     The ID of the container.
