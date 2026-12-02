@@ -2,6 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Route as AuthRoute } from "../_authenticated";
 import { getUsersServers } from "@/lib/user";
+import { m } from "@/paraglide/messages";
 
 // Components
 import ServerCard from "@/components/ui/server-card";
@@ -14,19 +15,16 @@ const Home = () => {
   // oxlint-disable-next-line no-use-before-define
   const { servers } = Route.useLoaderData();
 
-  console.log(servers);
-
   return (
     <div className={"flex flex-col gap-3 prose"}>
       <div className={"prose mb-4"}>
-        <h1>{`Welcome, ${user.username}`}</h1>
-        <p>
-          {
-            "Welcome to the dashboard. This is a page that displays overall statistics for accounts and navigation to your owned servers."
-          }
-        </p>
+        <h1>{m["headings.welcome"]({ username: user.username })}</h1>
+        <p>{m["pages.dashboard.description"]()}</p>
       </div>
-      <StatisticBox label={"Total Servers"} value={"1 Server"} />
+      <StatisticBox
+        label={m["components.statistics.total_servers"]()}
+        value={m["components.statistics.server_count"]({ count: servers.length })}
+      />
       <ServerCard
         id={"abcd-1234"}
         name={"Test Server"}

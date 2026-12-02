@@ -14,17 +14,36 @@
     "online": "Online",
     "offline": "Offline"
   },
-  "server": {
-    "type": "Server Type",
-    "address": "Address"
+  "components": {
+    "server": {
+      "type": "Server Type",
+      "address": "Address"
+    },
+    "statistics": {
+      "total_servers": "Total Servers",
+      "server_count": [
+        {
+          "declarations": ["input count", "local plural = count: plural"],
+          "selectors": ["plural"],
+          "match": {
+            "plural=one": "{count} Server",
+            "plural=*": "{count} Servers"
+          }
+        }
+      ]
+    }
   },
   "headings": {
     "login": "Login",
     "register": "Register",
     "reset_password": "Reset Password",
-    "not_found": "Not Found"
+    "not_found": "Not Found",
+    "welcome": "Welcome, {username}"
   },
   "pages": {
+    "dashboard": {
+      "description": "Welcome to the dashboard. This is a page that displays overall statistics for accounts and navigation to your owned servers."
+    },
     "login": {
       "description": "Authenticate into your existing account using the credentials you set.",
       "field_descriptions": {

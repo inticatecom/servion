@@ -51,11 +51,13 @@ const ServerCard = ({
       </div>
       <dl className={"flex flex-wrap gap-x-8 gap-y-3 border-t border-secondary pt-3"}>
         <div className={"min-w-0"}>
-          <dt className={"text-xs font-medium text-tertiary"}>{m["server.type"]()}</dt>
+          <dt className={"text-xs font-medium text-tertiary"}>{m["components.server.type"]()}</dt>
           <dd className={"mt-0.5 text-sm wrap-break-word text-secondary"}>{serverType}</dd>
         </div>
         <div className={"min-w-0"}>
-          <dt className={"text-xs font-medium text-tertiary"}>{m["server.address"]()}</dt>
+          <dt className={"text-xs font-medium text-tertiary"}>
+            {m["components.server.address"]()}
+          </dt>
           <dd className={"mt-0.5 font-mono text-sm wrap-break-word text-secondary"}>{address}</dd>
         </div>
       </dl>
