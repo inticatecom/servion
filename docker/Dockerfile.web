@@ -1,0 +1,35 @@
+# The base path of the project.
+ARG BASE_PATH="../"
+
+# Setup Working Directory
+FROM oven/bun:slim AS base
+WORKDIR /var/web
+
+# Dependency Installation & Preparation
+FROM base AS install
+
+RUN mkdir -p /tmp/dev/apps/web
+RUN mkdir -p /tmp/dev/packages/config
+RUN mkdir -p /tmp/dev/packages/utility
+RUN mkdir -p /tmp/dev/packages/validation
+
+COPY ${BASE_PATH}/package.json /tmp/dev
+COPY ${BASE_PATH}/apps/web/package.json /tmp/dev/apps/web
+COPY ${BASE_PATH}/packages/config/package.json /tmp/dev/packages/config
+COPY ${BASE_PATH}/packages/utility/package.json /tmp/dev/packages/utility
+COPY ${BASE_PATH}/packages/validation/package.json /tmp/dev/packages/validation
+
+RUN cd /temp/dev && bun install --frozen-lockfile
+
+# Prepare Production Dependencies.
+FROM base AS prerelease
+
+COPY --from=install /tmp/dev/node_modules node_modules
+COPY --exclude=apps/api/ ${BASE_PATH} .
+
+FROM base AS release
+
+# Expose & Start Frontend
+USER bun
+EXPOSE 3000/TCP
+ENTRYPOINT [ "bun" "run" "web:start" ]
