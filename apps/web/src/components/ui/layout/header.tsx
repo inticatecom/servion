@@ -36,6 +36,11 @@ export interface NavigationItem {
   icon?: LucideIcon;
 }
 
+/** A dropdown navigational item to be displayed in the dropdown menu. */
+export interface DropdownItem extends NavigationItem {
+  key: string;
+}
+
 /** The navigation items to be displayed in the header. */
 const NAVIGATION_ITEMS: NavigationItem[] = [
   {
@@ -47,6 +52,28 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
     icon: Settings,
     path: "/settings",
     text: m["common.settings"](),
+  },
+];
+
+/** The navigational items to be displayed in the dropdown menu. */
+const DROPDOWN_ITEMS: DropdownItem[] = [
+  {
+    icon: UserIcon,
+    key: "P",
+    path: "/profile",
+    text: "View Profile",
+  },
+  {
+    icon: Settings,
+    key: "S",
+    path: "/settings",
+    text: "Settings",
+  },
+  {
+    icon: Shield,
+    key: "A",
+    path: "/admin",
+    text: "Admin",
   },
 ];
 
@@ -103,15 +130,11 @@ const Header = ({ user }: HeaderProperties) => {
               />
             </div>
             <Dropdown.Menu>
-              <Dropdown.Item icon={UserIcon} addon={"P"}>
-                {"View Profile"}
-              </Dropdown.Item>
-              <Dropdown.Item icon={Settings} addon={"S"}>
-                {"Settings"}
-              </Dropdown.Item>
-              <Dropdown.Item icon={Shield} addon={"A"}>
-                {"Admin"}
-              </Dropdown.Item>
+              {DROPDOWN_ITEMS.map((item) => (
+                <Dropdown.Item key={item.path} href={item.path} addon={item.key} icon={item.icon}>
+                  {item.text}
+                </Dropdown.Item>
+              ))}
             </Dropdown.Menu>
 
             <div className={"flex flex-col gap-3 border-t border-secondary p-3"}>
