@@ -10,7 +10,13 @@
     "settings": "Settings",
     "admin": "Admin",
     "logout": "Logout",
-    "username": "Username"
+    "username": "Username",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "server": {
+    "type": "Server Type",
+    "address": "Address"
   },
   "headings": {
     "login": "Login",

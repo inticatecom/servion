@@ -66,7 +66,9 @@ const Header = ({ user }: HeaderProperties) => {
 
   return (
     <header
-      className={"flex h-14 items-center justify-between gap-4 border-b border-secondary px-3"}
+      className={
+        "flex h-14 items-center justify-between gap-4 border-b border-secondary px-3 bg-black"
+      }
     >
       <nav aria-label={"Dashboard"} className={"flex shrink-0 items-center gap-1"}>
         {NAVIGATION_ITEMS.map((item) => (

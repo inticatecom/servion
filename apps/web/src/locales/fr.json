@@ -11,6 +11,10 @@
     "reset": "Réinitialiser",
     "cancel": "Annuler"
   },
+  "server": {
+    "type": "Type de serveur",
+    "address": "Adresse"
+  },
   "pages": {
     "login": {
       "description": "Connectez-vous à votre compte existant à l’aide des identifiants que vous avez définis.",

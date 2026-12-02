@@ -4,9 +4,7 @@ import { cn } from "@/utility/general";
 
 /** A basic card to containerize elements with. */
 const Card = ({ className, children }: ClassName & Children) => (
-  <div className={cn("p-10 rounded-lg bg-primary border border-white/10", className)}>
-    {children}
-  </div>
+  <div className={cn("p-10 rounded-lg bg-black border border-white/10", className)}>{children}</div>
 );
 
 export default Card;

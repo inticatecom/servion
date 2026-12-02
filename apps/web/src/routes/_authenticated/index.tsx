@@ -3,6 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Route as AuthRoute } from "../_authenticated";
 import { getUsersServers } from "@/lib/user";
 
+// Components
+import ServerCard from "@/components/ui/server-card";
+
 /** The home page of the panel. */
 const Home = () => {
   // Hooks
@@ -16,6 +19,14 @@ const Home = () => {
     <div className={"prose"}>
       <h1>{`Welcome, ${user.username}`}</h1>
       <p>{user.email}</p>
+      <ServerCard
+        id={"abcd-1234"}
+        name={"Test Server"}
+        description={"My first server!"}
+        serverType={"Minecraft Vanilla"}
+        address={"ca1.inticate.com:25565"}
+        state={"online"}
+      />
     </div>
   );
 };
