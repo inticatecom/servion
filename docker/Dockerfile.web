@@ -1,35 +1,43 @@
-# The base path of the project.
-ARG BASE_PATH="../"
-
 # Setup Working Directory
 FROM oven/bun:slim AS base
 WORKDIR /app
 
-# Dependency Installation & Preparation
-FROM base AS install
+# Prepare Dependency Manifests
+FROM base AS manifests
 
-RUN mkdir -p /tmp/dev/apps/web
-RUN mkdir -p /tmp/dev/packages/config
-RUN mkdir -p /tmp/dev/packages/utility
-RUN mkdir -p /tmp/dev/packages/validation
+COPY package.json bun.lock ./
+COPY apps/web/package.json apps/web/
+COPY packages/config/package.json packages/config/
+COPY packages/utility/package.json packages/utility/
+COPY packages/validation/package.json packages/validation/
 
-COPY ${BASE_PATH}/package.json /tmp/dev
-COPY ${BASE_PATH}/apps/web/package.json /tmp/dev/apps/web
-COPY ${BASE_PATH}/packages/config/package.json /tmp/dev/packages/config
-COPY ${BASE_PATH}/packages/utility/package.json /tmp/dev/packages/utility
-COPY ${BASE_PATH}/packages/validation/package.json /tmp/dev/packages/validation
+# Install Development Dependencies
+FROM manifests AS install
+RUN bun install --frozen-lockfile
 
-RUN cd /temp/dev && bun install --frozen-lockfile
+# Install Production Dependencies
+FROM manifests AS production
+RUN bun install --frozen-lockfile --production --ignore-scripts
 
-# Prepare Production Dependencies.
-FROM base AS prerelease
+# Build Frontend
+FROM install AS build
 
-COPY --from=install /tmp/dev/node_modules node_modules
-COPY --exclude=apps/api/ ${BASE_PATH} .
+COPY --exclude=apps/api/ / ./
 
+ENV NODE_ENV="production"
+
+RUN bun run web:build
+
+# Prepare Release
 FROM base AS release
+
+ENV NODE_ENV="production"
+
+COPY --from=production /app/ ./
+COPY --from=build /app/apps/web/.output apps/web/.output
 
 # Expose & Start Frontend
 USER bun
-EXPOSE 3000/TCP
-ENTRYPOINT [ "bun" "run" "web:start" ]
+EXPOSE 3000/tcp
+
+ENTRYPOINT ["bun", "run", "web:start"]
