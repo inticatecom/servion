@@ -1,5 +1,6 @@
 // Resources
 import type { User } from "@/lib/auth";
+import { m } from "@/paraglide/messages";
 
 // Hooks
 import { usePostApiUsersLogout } from "@/generated/api";
@@ -40,12 +41,12 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
   {
     icon: House,
     path: "/",
-    text: "Home",
+    text: m["common.home"](),
   },
   {
     icon: Settings,
     path: "/settings",
-    text: "Settings",
+    text: m["common.settings"](),
   },
 ];
 

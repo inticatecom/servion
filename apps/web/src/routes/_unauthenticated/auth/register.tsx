@@ -25,8 +25,8 @@ const Register = () => {
   const form = useForm<RegistrationValues>({
     defaultValues: {
       email: "",
-      name: "",
       password: "",
+      username: "",
     },
     resolver: zodResolver(REGISTER_USER),
   });
@@ -40,7 +40,6 @@ const Register = () => {
       await register({
         data: {
           ...data,
-          username: data.name,
         },
       });
     },
@@ -70,12 +69,12 @@ const Register = () => {
         >
           <div className={"flex gap-2"}>
             <Controller
-              name={"name"}
+              name={"username"}
               control={form.control}
               render={({ field, fieldState }) => (
                 <Input
-                  label={m["common.full_name"]()}
-                  placeholder={"John Doe"}
+                  label={m["common.username"]()}
+                  placeholder={"John_Doe"}
                   name={field.name}
                   value={field.value}
                   onChange={field.onChange}
