@@ -72,7 +72,13 @@ const Header = ({ user }: HeaderProperties) => {
     >
       <nav aria-label={"Dashboard"} className={"flex shrink-0 items-center gap-1"}>
         {NAVIGATION_ITEMS.map((item) => (
-          <Button iconLeading={item.icon} key={item.path} color={"tertiary"} size={"sm"}>
+          <Button
+            href={item.path}
+            iconLeading={item.icon}
+            key={item.path}
+            color={"tertiary"}
+            size={"sm"}
+          >
             {item.text}
           </Button>
         ))}

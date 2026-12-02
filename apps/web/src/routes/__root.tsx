@@ -71,7 +71,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
       ...seo({
         description: `Manage your game servers with Servion.`,
-        title: "Servion",
+        title: "Servion - Server Management Interface",
       }),
     ],
   }),

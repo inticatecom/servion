@@ -5,6 +5,7 @@ import { getUsersServers } from "@/lib/user";
 
 // Components
 import ServerCard from "@/components/ui/server-card";
+import StatisticBox from "@/components/ui/statistic-box";
 
 /** The home page of the panel. */
 const Home = () => {
@@ -16,9 +17,16 @@ const Home = () => {
   console.log(servers);
 
   return (
-    <div className={"prose"}>
-      <h1>{`Welcome, ${user.username}`}</h1>
-      <p>{user.email}</p>
+    <div className={"flex flex-col gap-3 prose"}>
+      <div className={"prose mb-4"}>
+        <h1>{`Welcome, ${user.username}`}</h1>
+        <p>
+          {
+            "Welcome to the dashboard. This is a page that displays overall statistics for accounts and navigation to your owned servers."
+          }
+        </p>
+      </div>
+      <StatisticBox label={"Total Servers"} value={"1 Server"} />
       <ServerCard
         id={"abcd-1234"}
         name={"Test Server"}
