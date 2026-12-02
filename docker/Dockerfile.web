@@ -3,7 +3,7 @@ ARG BASE_PATH="../"
 
 # Setup Working Directory
 FROM oven/bun:slim AS base
-WORKDIR /var/web
+WORKDIR /app
 
 # Dependency Installation & Preparation
 FROM base AS install
