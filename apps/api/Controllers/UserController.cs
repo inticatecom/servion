@@ -54,10 +54,7 @@ public sealed class UserController(UserService users, ServerService servers, Use
     public async Task<IActionResult> Me()
     {
         var user = await userManager.GetUserAsync(User);
-        if (user is null)
-        {
-            return Unauthorized();
-        }
+        if (user is null) return Unauthorized();
 
         var roles = await userManager.GetRolesAsync(user);
 
@@ -74,10 +71,7 @@ public sealed class UserController(UserService users, ServerService servers, Use
     public async Task<ActionResult<List<ServerModel>>> GetServers()
     {
         var user = await userManager.GetUserAsync(User);
-        if (user is null)
-        {
-            return Unauthorized();
-        }
+        if (user is null) return Unauthorized();
 
         return Ok(await servers.GetServersOwnedByAsync(user));
     }
