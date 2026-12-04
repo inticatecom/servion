@@ -2,6 +2,7 @@
 import { getUser } from "@/lib/user";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import type { Children } from "@servion/utility";
+import { getRepositoryStatistics } from "@/lib/repository";
 
 // Components
 import Header from "@/components/ui/layout/header";
@@ -10,10 +11,12 @@ import Header from "@/components/ui/layout/header";
 const AuthenticatedLayout = ({ children }: Children) => {
   // oxlint-disable-next-line no-use-before-define
   const { user } = Route.useRouteContext();
+  // oxlint-disable-next-line no-use-before-define
+  const { repository } = Route.useLoaderData();
 
   return (
     <div>
-      <Header user={user} />
+      <Header user={user} repository={{ path: repository.name, stars: repository.stars }} />
       <main className={"p-7"}>{children}</main>
     </div>
   );
@@ -36,4 +39,8 @@ export const Route = createFileRoute("/_authenticated")({
       <Outlet />
     </AuthenticatedLayout>
   ),
+  loader: async () => {
+    const repository = await getRepositoryStatistics();
+    return { repository };
+  },
 });

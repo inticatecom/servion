@@ -39,3 +39,9 @@ export interface APIError {
 
 /** The levels a user's role can hold. */
 export type UserRole = "Client" | "Admin" | "SuperAdmin";
+
+/** The data returned by the GitHub API for a specific repository's information. */
+export interface GithubRepositoryResponse {
+  full_name: string;
+  stargazers_count: number;
+}

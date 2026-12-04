@@ -27,6 +27,13 @@ import {
 /** The properties for the header component. */
 export interface HeaderProperties {
   user: User;
+  repository: RepositoryStatistics;
+}
+
+/** The statistics of the repository. */
+export interface RepositoryStatistics {
+  stars: number;
+  path: string;
 }
 
 /** A navigation item to be displayed in the header. */
@@ -78,7 +85,7 @@ const DROPDOWN_ITEMS: DropdownItem[] = [
 ];
 
 /** The application's header to display navigation items in. */
-const Header = ({ user }: HeaderProperties) => {
+const Header = ({ user, repository }: HeaderProperties) => {
   // Hooks
   const navigate = useNavigate();
   const { mutateAsync: logout, isPending: loggingOut } = usePostApiUsersLogout();
@@ -111,6 +118,9 @@ const Header = ({ user }: HeaderProperties) => {
         ))}
       </nav>
       <div className={"flex min-w-0 items-center gap-2"}>
+        <div className={"prose"}>
+          <p>{`${repository.path} (${repository.stars})`}</p>
+        </div>
         <Dropdown.Root>
           <BaseButton className={"cursor-pointer"}>
             <Avatar
