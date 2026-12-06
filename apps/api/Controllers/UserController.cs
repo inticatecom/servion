@@ -26,7 +26,6 @@ public sealed class UserController(UserService users, ServerService servers, Use
         return Ok(user.Id);
     }
 
-
     /// <summary>
     ///     Authenticated if possible with the provided credentials.
     /// </summary>
