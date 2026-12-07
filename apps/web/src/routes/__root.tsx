@@ -9,10 +9,10 @@ import { getRequestLocale } from "@/utility/locales";
 import { baseLocale } from "@/paraglide/runtime";
 
 // Components
-import DefaultCatchBoundary from "@/components/default-catch-boundary";
 import NotFound from "@/components/not-found";
 import Footer from "@/components/ui/layout/footer";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import ErrorPage from "@/components/error-page";
 
 /** The root document to render content inside. */
 const RootDocument = ({ children }: Children) => {
@@ -37,7 +37,7 @@ const RootDocument = ({ children }: Children) => {
 
 /** The root route of the application. */
 export const Route = createRootRouteWithContext<RouterContext>()({
-  errorComponent: DefaultCatchBoundary,
+  errorComponent: ErrorPage,
   head: () => ({
     links: [
       { href: appCss, rel: "stylesheet" },
