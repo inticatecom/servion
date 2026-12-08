@@ -9,8 +9,6 @@ export const Route = createFileRoute("/_authenticated/admin")({
       user: { roles },
     } = context;
 
-    console.log(roles);
-
     if (!roles.includes("Admin") && !roles.includes("SuperAdmin")) {
       throw new ForbiddenError();
     }

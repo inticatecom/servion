@@ -139,6 +139,7 @@ internal static class Program
         builder.Services.AddScoped<IValidator<ServerDto.Create>, ServerCreateValidator>();
         builder.Services.AddScoped<IValidator<ServerDto.SetState>, ServerSetStateValidator>();
         builder.Services.AddScoped<IValidator<UserDto.Create>, UserCreateValidator>();
+        builder.Services.AddScoped<IValidator<PaginationDto.Request>, PaginationRequestValidator>();
 
         // Make Docker client accessible as a service.
         builder.Services.AddSingleton(_ =>
