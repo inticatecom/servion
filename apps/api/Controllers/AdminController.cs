@@ -18,7 +18,7 @@ public sealed class AdminController(ServerService servers) : ControllerBase
         var results = await servers.ListServersAsync(pagination);
 
         return Ok(new PaginationDto.Response<ServerModel>(
-            Data: results,
+            results,
             TotalItems: results.TotalItemCount,
             TotalPages: results.PageCount,
             Page: results.PageNumber
