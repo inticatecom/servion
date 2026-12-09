@@ -21,6 +21,25 @@ export const isUser = (data: unknown): data is User =>
   typeof data === "object" && data !== null && "id" in data;
 
 /**
+ * Gets the highest role from the roles array.
+ *
+ * @param roles The roles the user has.
+ *
+ * @returns The highest role.
+ */
+export const getHighestRole = (roles: UserRole[]): UserRole => {
+  if (roles.includes("SuperAdmin")) {
+    return "SuperAdmin";
+  }
+
+  if (roles.includes("Admin")) {
+    return "Admin";
+  }
+
+  return "Client";
+};
+
+/**
  * Fetch the current user using the browser's authentication cookie.
  *
  * @throws {Error} HTTP failures other than unauthorized responses.
