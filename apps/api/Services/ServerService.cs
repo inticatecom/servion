@@ -1,10 +1,13 @@
 using API.Contexts;
+using API.DTO;
 using API.Exceptions;
 using API.Models;
 using Docker.DotNet;
 using Docker.DotNet.Models;
 using JetBrains.Annotations;
 using Microsoft.EntityFrameworkCore;
+using X.PagedList;
+using X.PagedList.EF;
 
 namespace API.Services;
 
@@ -42,9 +45,10 @@ public sealed class ServerService(DockerClient docker, DatabaseContext database,
     ///     Lists all existing servers regardless of the owner.
     /// </summary>
     /// <returns>The list of servers.</returns>
-    public async Task<List<ServerModel>> ListServersAsync()
+    public async Task<IPagedList<ServerModel>> ListServersAsync(PaginationDto.Request? pagination = null)
     {
-        return await database.Servers.ToListAsync();
+        pagination ??= new PaginationDto.Request();
+        return await database.Servers.OrderBy(server => server.Name).ToPagedListAsync(pagination.Page, pagination.PageSize);
     }
 
     /// <summary>

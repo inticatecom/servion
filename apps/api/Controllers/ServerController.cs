@@ -14,16 +14,6 @@ namespace API.Controllers;
 public sealed class ServerController(ServerService servers) : ControllerBase
 {
     /// <summary>
-    ///     Lists all servers regardless of their owners.
-    /// </summary>
-    [HttpGet]
-    [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
-    public async Task<IActionResult> ListAll()
-    {
-        return Ok(await servers.ListServersAsync());
-    }
-
-    /// <summary>
     ///     Creates a new server with the provided information.
     /// </summary>
     [HttpPost]

@@ -19,14 +19,12 @@ public static class PaginationDto
     /// </summary>
     /// <param name="Data">The items for the current page.</param>
     /// <param name="Page">The current page.</param>
-    /// <param name="PageSize">The amount of items to show per-page.</param>
     /// <param name="TotalItems">The total items to show.</param>
     /// <param name="TotalPages">The total pages to show.</param>
     /// <typeparam name="T">The data type.</typeparam>
     public sealed record Response<T>(
         IReadOnlyList<T> Data,
         int Page,
-        int PageSize,
         int TotalItems,
         int TotalPages
     );
