@@ -22,7 +22,7 @@ public sealed class EnvironmentsController(EnvironmentService environments)
     [HttpGet]
     public async Task<ActionResult<PaginationDto.Response<EnvironmentModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
-        return Ok(PaginationUtility.ListToResponse(await environments.ListEnvironmentsAsync(pagination)));
+        return PaginationUtility.ListToResponse(await environments.ListEnvironmentsAsync(pagination));
     }
 
     /// <summary>

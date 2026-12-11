@@ -18,9 +18,9 @@ public sealed class ServersController(ServerService servers) : ControllerBase
     /// <summary>
     ///     Lists all servers in the system.
     /// </summary>
-    [HttpGet("servers")]
+    [HttpGet]
     public async Task<ActionResult<PaginationDto.Response<ServerModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
-        return Ok(PaginationUtility.ListToResponse(await servers.ListServersAsync(pagination)));
+        return PaginationUtility.ListToResponse(await servers.ListServersAsync(pagination));
     }
 }
