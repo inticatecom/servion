@@ -1,6 +1,7 @@
 using API.DTO;
 using API.Models;
 using API.Services;
+using API.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,14 +22,7 @@ public sealed class EnvironmentsController(EnvironmentService environments)
     [HttpGet]
     public async Task<ActionResult<PaginationDto.Response<EnvironmentModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
-        var results = await environments.ListEnvironmentsAsync();
-
-        return Ok(new PaginationDto.Response<EnvironmentModel>(
-            results,
-            TotalItems: results.TotalItemCount,
-            TotalPages: results.PageCount,
-            Page: results.PageNumber
-        ));
+        return Ok(PaginationUtility.ListToResponse(await environments.ListEnvironmentsAsync(pagination)));
     }
 
     /// <summary>

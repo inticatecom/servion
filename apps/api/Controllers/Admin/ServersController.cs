@@ -1,6 +1,7 @@
 ﻿using API.DTO;
 using API.Models;
 using API.Services;
+using API.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,13 +21,6 @@ public sealed class ServersController(ServerService servers) : ControllerBase
     [HttpGet("servers")]
     public async Task<ActionResult<PaginationDto.Response<ServerModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
-        var results = await servers.ListServersAsync(pagination);
-
-        return Ok(new PaginationDto.Response<ServerModel>(
-            results,
-            TotalItems: results.TotalItemCount,
-            TotalPages: results.PageCount,
-            Page: results.PageNumber
-        ));
+        return Ok(PaginationUtility.ListToResponse(await servers.ListServersAsync(pagination)));
     }
 }
