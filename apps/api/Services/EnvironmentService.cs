@@ -1,8 +1,11 @@
 using System.Globalization;
 using API.Contexts;
+using API.DTO;
 using API.Exceptions;
 using API.Models;
 using Microsoft.EntityFrameworkCore;
+using X.PagedList;
+using X.PagedList.EF;
 
 namespace API.Services;
 
@@ -50,8 +53,8 @@ public sealed class EnvironmentService(DatabaseContext database)
     /// <exception cref="EnvironmentException">Errors if any of the deletion rules aren't met.</exception>
     public async Task DeleteEnvironmentAsync(Guid id)
     {
-        var environment = await database.Environments.Include(env => env.Servers).FirstAsync(env => env.Id == id);
-        if (environment is null) throw new EnvironmentException(404, "Environment could not be found with the provided ID.");
+        var environment = await database.Environments.Include(env => env.Servers).FirstAsync(env => env.Id == id) ??
+                          throw new EnvironmentException(404, "Environment could not be found with the provided ID.");
 
         if (environment.Servers.Count > 0) throw new EnvironmentException(400, "The environment is unable to be deleted due to it being in-use by one or more servers.");
 
@@ -120,9 +123,10 @@ public sealed class EnvironmentService(DatabaseContext database)
     ///     Lists all environments in the database regardless of the server.
     /// </summary>
     /// <returns>The list of environments.</returns>
-    public async Task<List<EnvironmentModel>> ListEnvironmentsAsync()
+    public async Task<IPagedList<EnvironmentModel>> ListEnvironmentsAsync(PaginationDto.Request? pagination = null)
     {
-        return await database.Environments.ToListAsync();
+        pagination ??= new PaginationDto.Request();
+        return await database.Environments.ToPagedListAsync(pagination.Page, pagination.PageSize);
     }
 }
 

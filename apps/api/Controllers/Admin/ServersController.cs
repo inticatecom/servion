@@ -4,16 +4,21 @@ using API.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace API.Controllers;
+namespace API.Controllers.Admin;
 
-// TODO: Store global data here (eg. all servers, not user specific).
+/// <summary>
+///     Routes for servers only accessible to administrators.
+/// </summary>
 [ApiController]
-[Route("api/admin")]
+[Route("api/admin/servers")]
 [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
-public sealed class AdminController(ServerService servers) : ControllerBase
+public sealed class ServersController(ServerService servers) : ControllerBase
 {
+    /// <summary>
+    ///     Lists all servers in the system.
+    /// </summary>
     [HttpGet("servers")]
-    public async Task<ActionResult<PaginationDto.Response<ServerModel>>> GetServers([FromQuery] PaginationDto.Request pagination)
+    public async Task<ActionResult<PaginationDto.Response<ServerModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
         var results = await servers.ListServersAsync(pagination);
 

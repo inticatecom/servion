@@ -1,24 +1,34 @@
 using API.DTO;
+using API.Models;
 using API.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace API.Controllers;
+namespace API.Controllers.Admin;
 
 /// <summary>
-///     Routes for interacting with environments.
+///     Routes for interacting with environments that are only available to administrators.
 /// </summary>
 [ApiController]
-[Route("api/environments")]
-public sealed class EnvironmentController(EnvironmentService environments)
+[Route("api/admin/environments")]
+[Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.SuperAdmin)}")]
+public sealed class EnvironmentsController(EnvironmentService environments)
     : ControllerBase
 {
     /// <summary>
     ///     Lists all the environments that exist within the system.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> List()
+    public async Task<ActionResult<PaginationDto.Response<EnvironmentModel>>> List([FromQuery] PaginationDto.Request pagination)
     {
-        return Ok(await environments.ListEnvironmentsAsync());
+        var results = await environments.ListEnvironmentsAsync();
+
+        return Ok(new PaginationDto.Response<EnvironmentModel>(
+            results,
+            TotalItems: results.TotalItemCount,
+            TotalPages: results.PageCount,
+            Page: results.PageNumber
+        ));
     }
 
     /// <summary>
