@@ -2,10 +2,13 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using API.Contexts;
+using API.DTO;
 using API.Exceptions;
 using API.Models;
 using JetBrains.Annotations;
 using Microsoft.AspNetCore.Identity;
+using X.PagedList;
+using X.PagedList.EF;
 
 namespace API.Services;
 
@@ -53,6 +56,17 @@ public sealed class UserService(
             );
 
         return user;
+    }
+
+    /// <summary>
+    ///     Lists all users in the system.
+    /// </summary>
+    /// <param name="pagination">The pagination details.</param>
+    /// <returns>The users in the system.</returns>
+    public async Task<IPagedList<UserModel>> ListUsersAsync(PaginationDto.Request? pagination = null)
+    {
+        pagination ??= new PaginationDto.Request();
+        return await database.Users.OrderBy(user => user.UserName).ToPagedListAsync(pagination.Page, pagination.PageSize);
     }
 
     /// <summary>

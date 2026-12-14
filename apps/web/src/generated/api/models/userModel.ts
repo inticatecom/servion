@@ -8,7 +8,8 @@ import type { ServerModel } from './serverModel.ts';
 import type { UserAuthorizationCode } from './userAuthorizationCode.ts';
 
 export interface UserModel {
-  servers?: ServerModel[];
+  /** @nullable */
+  servers?: ServerModel[] | null;
   authorizationCode?: null | UserAuthorizationCode;
   id?: string;
   /** @nullable */

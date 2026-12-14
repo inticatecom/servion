@@ -12,7 +12,8 @@ import type { EnvironmentStartup } from './environmentStartup.ts';
 import type { ServerModel } from './serverModel.ts';
 
 export interface EnvironmentModel {
-  servers?: ServerModel[];
+  /** @nullable */
+  servers?: ServerModel[] | null;
   /**
      * @minLength 3
      * @maxLength 30

@@ -185,9 +185,19 @@ internal static class Program
         builder.Services.AddOpenApi(options =>
         {
             options.CreateSchemaReferenceId = type =>
-                type.Type is { IsNested: true, DeclaringType: { } declaringType }
-                    ? $"{declaringType.Name}{type.Type.Name}"
-                    : OpenApiOptions.CreateDefaultSchemaReferenceId(type);
+            {
+                if (type.Type is not { IsNested: true, DeclaringType: { } declaringType })
+                    return OpenApiOptions.CreateDefaultSchemaReferenceId(type);
+
+                var name = type.Type.Name.Split('`')[0];
+
+                if (type.Type.IsGenericType)
+                    name += string.Concat(
+                        type.Type.GetGenericArguments().Select(argument => argument.Name)
+                    );
+
+                return $"{declaringType.Name}{name}";
+            };
         });
     }
 

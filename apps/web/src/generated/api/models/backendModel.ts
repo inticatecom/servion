@@ -4,8 +4,10 @@
  * API | v1
  * OpenAPI spec version: 1.0.0
  */
+import type { LocationModel } from './locationModel.ts';
 
 export interface BackendModel {
+  location?: LocationModel;
   endpoint: string;
   locationId: string;
   id?: string;
